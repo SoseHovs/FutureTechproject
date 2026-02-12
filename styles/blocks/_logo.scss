@@ -1,0 +1,5 @@
+@use '../helpers' as *;
+
+.logo {
+    @include fluid-triple(125, 140, 180, max-width)
+}

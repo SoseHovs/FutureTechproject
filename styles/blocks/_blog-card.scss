@@ -1,0 +1,53 @@
+@use '../helpers' as *;
+
+
+.blog-card {
+    @include fluid-triple(40, 60, 80, padding-block);
+
+    & {
+        display: grid;
+        grid-template-columns: 24% 1fr auto;
+        column-gap: fluid-double(50, 20);
+    }
+
+
+    @include tablet {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            'author link'
+            'body body';
+        row-gap: rem(30);
+    }
+
+    &__author {
+        @include tablet {
+            grid-area: author;
+        }
+    }
+
+    &__body {
+        display: grid;
+        row-gap: fluid-double(30, 20);
+
+        @include tablet {
+            grid-area: body;
+        }
+    }
+
+    &__date {
+        color: var(--color-gray-60);
+    }
+
+    &__info {
+        display: grid;
+        row-gap: fluid-double(10, 4);
+    }
+
+    &__link {
+        align-self: center;
+
+        @include tablet {
+            grid-area: link;
+        }
+    }
+}

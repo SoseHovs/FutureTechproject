@@ -1,0 +1,22 @@
+@use '../helpers' as *;
+
+.contacts-card {
+    @include fluid-triple(20, 35, 50, row-gap);
+    display: grid;
+
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        row-gap: rem(15);
+
+        @include laptop {
+            row-gap: rem(10);
+        }
+
+        @include mobile {
+            padding-left: rem(50);
+        }
+    }
+}

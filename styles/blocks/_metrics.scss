@@ -1,0 +1,71 @@
+@use '../helpers' as *;
+
+.metrics {
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(var(--columns), 1fr);
+    }
+
+    &--4-cols {
+        --columns: 4;
+
+        text-align: center;
+
+        @include tablet-above {
+            .metrics__item:nth-child(4n) {
+                padding-right: 0;
+            }
+        }
+
+        @include tablet {
+            --columns: 2;
+
+            padding-inline: 0;
+
+            .metrics__item {
+                border-bottom: var(--border);
+
+                &:nth-child(odd) {
+                    padding-left: var(--container-padding-x);
+                }
+
+                &:nth-child(even) {
+                    padding-right: var(--container-padding-x);
+                    border-right: none;
+                }
+            }
+        }
+    }
+
+
+
+
+    &__item {
+        @include fluid-triple(20, 30, 50, padding);
+
+        & {
+            display: flex;
+            flex-direction: column-reverse;
+
+        }
+
+        &:first-child {
+            @include fluid-triple(16, 80, 160, padding-left);
+
+        }
+
+        &:not(:last-child) {
+            border-right: var(--border)
+        }
+
+
+    }
+
+    &__value {
+        font-weight: 600;
+    }
+
+    &__sign {
+        color: var(--color-accent);
+    }
+}

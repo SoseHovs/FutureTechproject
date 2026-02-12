@@ -1,0 +1,20 @@
+@use '../helpers' as *;
+
+.advantage-card {
+    @include fluid-triple(10, 20, 30, row-gap);
+
+    & {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__link {
+
+        display: flex;
+        flex-direction: column;
+    }
+
+
+
+
+}

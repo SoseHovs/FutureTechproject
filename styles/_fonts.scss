@@ -1,0 +1,20 @@
+@font-face {
+  font-family: 'Kumbh Sans';
+  src:
+    local('Kumbh Sans'),
+    local('KumbhSans'),
+    url('../fonts/KumbhSans-VariableFont_YOPQ,wght.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src:
+    local('Inter'),
+    url('../fonts/Inter-VariableFont_opsz,wght.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}

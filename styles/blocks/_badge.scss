@@ -1,0 +1,13 @@
+@use '../helpers' as *;
+
+.badge {
+    display: inline-flex;
+    padding: fluid-double(4, 2) fluid-double(14, 10);
+    font-size: fluid-double(16, 12);
+    color: var(--color-light);
+    background:
+        linear-gradient(var(--color-dark-10), var(--color-dark-10)) padding-box,
+        var(--gradient) border-box;
+    border: rem(1) solid transparent;
+    border-radius: fluid-double(6, 4)
+}

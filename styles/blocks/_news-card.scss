@@ -1,0 +1,79 @@
+@use '../helpers' as *;
+
+
+.news-card {
+    @include fluid-triple(10, 14, 16, row-gap);
+
+    & {
+        display: grid;
+        height: 100%
+    }
+
+
+    &:has(.news-card__summary) {
+        @include fluid-triple(30, 40, 80, column-gap);
+
+        @include fluid-triple(40, 60, 80, padding-block);
+
+        & {
+
+
+            align-items: center;
+        }
+
+
+        @include mobile-above {
+            grid-template-columns: 32% 1fr;
+            grid-template-areas:
+                'image other'
+                'image other'
+                'image other';
+            align-items: center;
+
+
+            .news-card__image {
+                grid-area: image;
+            }
+
+        }
+
+        @include mobile {
+            .news-card__image img {
+                width: 100%;
+                object-fit: cover;
+                object-position: bottom;
+                aspect-ratio: 2;
+            }
+        }
+
+
+    }
+
+
+
+    &__image {
+        border-radius: fluid-double(12, 10);
+        width: 100%;
+    }
+
+    &__title {
+        @include fluid-triple(20, 18, 16);
+
+        & {
+            margin-bottom: rem(4);
+        }
+    }
+
+    &__controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+
+    }
+
+    &__link {
+        padding-inline: fluid-double(70, 30);
+    }
+
+}

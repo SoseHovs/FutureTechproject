@@ -1,0 +1,26 @@
+@use '../helpers' as *;
+
+
+.resources-preview {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(24);
+    align-items: start;
+    justify-content: flex-end;
+    background: url(../../images/resources-preview/bg.png) 0 0 / cover no-repeat;
+    position: relative;
+    isolation: isolate;
+
+    @include tablet {
+        background-image: url(../../images/resources-preview/bg_tablet.png);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: #141414bf;
+        z-index: -1;
+    }
+
+}

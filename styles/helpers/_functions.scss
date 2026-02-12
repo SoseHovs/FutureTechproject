@@ -1,0 +1,59 @@
+@use 'sass:math';
+
+@function rem($pixel) {
+    @if math.is-unitless($pixel) {
+        @return math.div($pixel, 16)+rem;
+    }
+
+    @else {
+        @error 'Не используйте единицы измерения при работе с функцией rem()! Передавайте аргументом только числа.'
+    }
+}
+
+;
+
+
+@function fluid-double($max: 100, $min: 10) {
+    $maxViewportWidth: 1920;
+    $minViewportWidth: 768;
+
+    $maxSize: math.div($max, 16);
+    $minSize: math.div($min, 16);
+    $maxWidth: math.div($maxViewportWidth, 16);
+    $minWidth: math.div($minViewportWidth, 16);
+
+    $slope: math.div(($maxSize - $minSize), ($maxWidth - $minWidth));
+    $yAxisIntersection: -$minWidth * $slope + $minSize;
+
+    @return clamp(#{$minSize * 1rem},
+        #{$yAxisIntersection * 1rem} + #{$slope * 100vw},
+        #{$maxSize * 1rem});
+}
+
+
+@function triple($min, $mid, $max) {
+    $v1: 768;
+    $v2: 1440;
+    $v3: 1920;
+
+    $v1-rem: math.div($v1, 16);
+    $v2-rem: math.div($v2, 16);
+    $v3-rem: math.div($v3, 16);
+
+    $min-rem: math.div($min, 16);
+    $mid-rem: math.div($mid, 16);
+    $max-rem: math.div($max, 16);
+
+    $slope1: math.div($mid-rem - $min-rem, $v2-rem - $v1-rem) * 100;
+    $slope2: math.div($max-rem - $mid-rem, $v3-rem - $v2-rem) * 100;
+
+    // 768 -1440
+    $fluidSizeMin: clamp(#{$min-rem}rem, calc(#{$min-rem}rem + #{$slope1} * (100vw - #{$v1-rem}rem) / 100), #{$mid-rem}rem);
+
+
+    // 1440-1920
+    $fluidSizeMax: clamp($mid-rem * 1rem, calc(#{$mid-rem}rem + #{$slope2} * (100vw - #{$v2-rem}rem) / 100), $max-rem * 1rem);
+
+
+    @return($fluidSizeMin, $fluidSizeMax)
+}

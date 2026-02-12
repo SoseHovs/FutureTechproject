@@ -1,0 +1,117 @@
+@use '../helpers' as *;
+
+
+
+.hero {
+    --container-padding-x: 0;
+
+    &__main {
+
+
+        @include tablet-above {
+            display: grid;
+            grid-template-columns: 60% auto;
+            grid-template-areas:
+                'body resources-preview'
+                'metrics resources-preview';
+        }
+    }
+
+    &__body {
+
+        @include fluid-triple(40, 80, 120, padding-block);
+        @include fluid-triple(16, 40, 50, padding-right);
+        @include fluid-triple(16, 80, 160, padding-left);
+
+
+        & {
+            grid-area: body;
+            border-bottom: var(--border);
+        }
+
+
+    }
+
+    &__title {
+        margin-block: fluid-double(20, 14);
+    }
+
+    &__subtitle {
+        @include fluid-triple(18, 22, 26);
+
+        & {
+            font-family: var(--font-family-accent);
+            font-weight: 500;
+            color: var(--color-dark-40);
+        }
+    }
+
+    &__metrics {
+        --columns: 3;
+
+        & {
+            grid-area: metrics;
+        }
+
+
+
+
+    }
+
+    &__resources-preview {
+
+        @include fluid-triple(40, 50, 80, padding-bottom);
+        @include fluid-triple(40, 50, 80, padding-left);
+        @include fluid-triple(16, 80, 160, padding-right);
+
+
+        & {
+            grid-area: resources-preview;
+            border: var(--border);
+            border-right: none
+        }
+
+        @include tablet {
+            padding-top: rem(80);
+        }
+    }
+
+    &__advantages {
+
+
+
+        &-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            @include tablet {
+                grid-template-columns: repeat(1, 1fr);
+
+            }
+        }
+
+        &-item {
+            @include fluid-triple(30, 40, 50, padding);
+
+
+            &:first-child {
+                @include fluid-triple(16, 80, 160, padding-left);
+            }
+
+            &:not(:last-child) {
+                border-right: var(--border);
+                border-block: var(--border);
+
+            }
+
+            &:last-child {
+                @include fluid-triple(16, 80, 160, padding-right);
+            }
+
+        }
+
+    }
+
+
+
+}

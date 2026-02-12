@@ -1,0 +1,61 @@
+@use '../helpers' as *;
+
+
+.hero-alt {
+    &__header {
+        @include fluid-triple(40, 80, 120, padding-block);
+
+        & {
+            border-bottom: var(--border);
+        }
+
+
+        &-inner {
+            @include mobile-above {
+
+                display: grid;
+                align-items: center;
+                grid-template-areas:
+                    'title title'
+                    'title-hidden description';
+                column-gap: fluid-double(60, 40);
+                row-gap: rem(20);
+
+
+
+            }
+        }
+    }
+
+    &__title {
+        grid-area: title;
+
+        &-hidden-part {
+            @include mobile-above {
+                @include visually-hidden;
+            }
+        }
+    }
+
+    &__subtitle {
+        grid-area: title-hidden;
+    }
+
+    &__description {
+        grid-area: description;
+    }
+
+
+
+
+    @include mobile {
+        &__title {
+            margin-bottom: rem(14);
+
+
+        }
+
+
+
+    }
+}

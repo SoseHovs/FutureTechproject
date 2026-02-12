@@ -1,0 +1,29 @@
+@use '../helpers' as *;
+
+.team {
+    @include fluid-triple(40, 50, 60, --personImageSize);
+
+    & {
+        display: flex;
+        padding: rem(10);
+        background-color: var(--color-dark-10);
+        border-radius: rem(100);
+    }
+
+
+
+    &__person {
+        width: var(--personImageSize);
+        background-color: var(--color-dark-15);
+        border: rem(2) solid var(--color-dark-40);
+        border-radius: 50%;
+
+        @include laptop {
+            border-width: rem(1);
+        }
+
+        &:not(:first-child) {
+            margin-left: calc(var(--personImageSize) / 4 * -1);
+        }
+    }
+}

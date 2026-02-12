@@ -1,0 +1,122 @@
+@use '../helpers' as *;
+
+.footer {
+
+    color: var(--color-dark-40);
+
+    &__body {
+        @include fluid-triple(40, 60, 80, padding-block);
+
+        & {
+            border-bottom: var(--border);
+        }
+
+    }
+
+    &__menu {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: start;
+
+        @media (width < rem(885)) {
+            grid-template-columns: repeat(4, 1fr);
+
+            &-column {
+                margin-bottom: rem(20);
+                width: 100%;
+                justify-content: center;
+
+                &:last-child {
+                    grid-column: 1 / -1;
+                    margin-block: rem(24) 0;
+                    justify-content: start;
+
+                    .footer__menu-list {
+                        flex-direction: row;
+                        flex-wrap: wrap;
+                        column-gap: rem(20);
+                        row-gap: rem(15);
+                    }
+
+                }
+            }
+
+        }
+
+        @media (width < rem(628)) {
+            grid-template-columns: repeat(2, 1fr);
+            justify-items: center;
+        }
+
+        & {
+            @include fluid-triple(20, 50, 80, column-gap)
+        }
+
+        &-column {
+            display: grid;
+
+            & {
+                @include fluid-triple(16, 28, 36, row-gap)
+            }
+        }
+
+        &-list {
+            display: flex;
+            flex-direction: column;
+
+            & {
+                @include fluid-triple(8, 12, 18, row-gap)
+            }
+
+        }
+
+        &-item {
+
+
+            &:has(.badge) {
+                display: inline-flex;
+                column-gap: 5px;
+                align-items: center;
+            }
+        }
+
+    }
+
+    &__extra {
+        display: flex;
+        justify-content: space-between;
+        padding-block: fluid-double(40, 24);
+
+        @media (width < rem(650)) {
+            flex-direction: column;
+            align-items: center;
+            row-gap: rem(20);
+
+            .footer__soc1als {
+
+                order: -1;
+
+
+            }
+        }
+
+        &-menu-list {
+            display: flex;
+
+        }
+
+        &-menu-item:not(:last-child)::after {
+            content: "|";
+            margin-inline: 0.6875rem;
+        }
+
+
+    }
+
+
+
+
+
+
+
+}

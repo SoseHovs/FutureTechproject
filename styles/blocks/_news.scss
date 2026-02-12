@@ -1,0 +1,30 @@
+@use '../helpers' as *;
+
+.news {
+
+
+    &__header {
+        @include fluid-triple(30, 50, 70, padding-top);
+
+
+        & {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            column-gap: 1rem;
+        }
+    }
+
+    &__list {
+
+        @include fluid-triple(40, 60, 80, padding-block);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+        gap: rem(30);
+
+
+
+    }
+
+
+}
